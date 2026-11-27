@@ -42,17 +42,20 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 76px;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: var(--font-sans);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
   line-height: 1.6;
   background-image:
     radial-gradient(circle at 15% 10%, rgba(123, 44, 191, 0.18) 0%, transparent 40%),
@@ -93,7 +96,13 @@ code {
 .section-wrapper {
   position: relative;
   width: 100%;
-  padding: 6rem 5vw;
+  padding: 4rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .section-wrapper {
+    padding: 5.5rem 5vw;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -110,47 +119,57 @@ code {
 
 .section-header {
   text-align: center;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
 }
 
 .section-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: clamp(0.7rem, 2.2vw, 0.82rem);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-cyan);
   background: rgba(0, 245, 212, 0.08);
   border: 1px solid rgba(0, 245, 212, 0.24);
-  padding: 0.4rem 0.95rem;
+  padding: 0.38rem 0.85rem;
   border-radius: 999px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
+  max-width: 100%;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-size: clamp(1.75rem, 5vw, 3rem);
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0 0 0.85rem 0;
+  margin: 0 0 0.75rem 0;
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .section-subtitle {
   color: var(--text-secondary);
-  font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+  font-size: clamp(0.92rem, 2.2vw, 1.12rem);
   max-width: 680px;
   margin: 0 auto;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .section-underline {
   height: 4px;
-  width: 90px;
+  width: 80px;
   background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
-  margin: 1.25rem auto 0;
+  margin: 1.1rem auto 0;
   border-radius: 999px;
 }
