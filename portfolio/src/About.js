@@ -1,114 +1,172 @@
 import user_icon from './assets/User_Circle.svg';
 import profile_pic from './assets/Me.png';
+import { useLanguage } from './LanguageContext';
 import './style/About.css';
 
 const PILLARS = [
   {
     icon: '🤖',
     title: 'Robótica Competitiva & Embarcados',
+    titleEn: 'Competitive Robotics & Embedded Systems',
     badge: 'C/C++ • STM32 • ROS',
+    badgeEn: 'C/C++ • STM32 • ROS',
     description:
       'Desenvolvimento de firmware em tempo real, integração de sensores, controle de motores e algoritmos de tomada de decisão autônoma para robôs em competições de alto nível.',
+    descriptionEn:
+      'Real-time firmware, sensor integration, motor control, and autonomous decision-making for competition robots.',
   },
   {
     icon: '🌐',
     title: 'Engenharia de Software & Full Stack',
+    titleEn: 'Software Engineering & Full Stack',
     badge: 'React • TypeScript • FastAPI • Microsserviços',
+    badgeEn: 'React • TypeScript • FastAPI • Microservices',
     description:
-      'Construção de sistemas completos ponta-a-ponta, integrando backends escaláveis, mensageria (Kafka/RabbitMQ), bancos de dados (PostgreSQL) e interfaces web e mobile modernas.',
+      'Construção de sistemas completos ponta-a-ponta, integrando backends escaláveis, mensageria, bancos de dados e interfaces web e mobile modernas.',
+    descriptionEn:
+      'End-to-end systems combining scalable backends, messaging, databases, and modern web and mobile interfaces.',
   },
   {
     icon: '🧠',
-    title: 'IA, Dados & Visão Computacional',
+    title: 'IA & Visão Computacional',
+    titleEn: 'AI & Computer Vision',
     badge: 'Python • PyTorch • OpenCV • Edge AI',
+    badgeEn: 'Python • PyTorch • OpenCV • Edge AI',
     description:
-      'Pipelines de análise de dados, treinamento de modelos preditivos (RNN/YOLO), visão computacional embarcada (Jetson INT8) e percepção visual para drones e vídeo.',
+      'Desenvolvimento de modelos preditivos e sistemas de visão computacional para dispositivos embarcados, drones e análise de vídeo.',
+    descriptionEn:
+      'Predictive models and computer vision systems for embedded devices, drones, and video analysis.',
   },
   {
     icon: '⚙️',
     title: 'Automação, Linux & DevOps',
+    titleEn: 'Automation, Linux & DevOps',
     badge: 'Docker • CI/CD • Linux Ubuntu',
+    badgeEn: 'Docker • CI/CD • Ubuntu Linux',
     description:
-      'Padronização de ambientes, containerização de arquiteturas distribuídas com Docker, integração contínua (GitHub Actions / GitLab CI) e desenvolvimento em Linux.',
+      'Padronização de ambientes, containerização de arquiteturas distribuídas com Docker, integração contínua e desenvolvimento em Linux.',
+    descriptionEn:
+      'Environment standardization, containerized distributed architectures, continuous integration, and Linux development.',
   },
 ];
 
 const TIMELINE = [
   {
     type: 'Experiência Profissional',
+    typeEn: 'Professional Experience',
     role: 'Engenheiro de Dados',
+    roleEn: 'Data Engineer',
     org: 'Eletromidia',
     period: '2026 – Atualmente',
+    periodEn: '2026 – Present',
     highlight: true,
     description:
-      'Atuação na engenharia e arquitetura de pipelines de dados, ingestão e processamento de grandes volumes de informações, modelagem de Data Warehouse, automação de fluxos ETL e disponibilização de dados estratégicos para inteligência analítica e produtos de mídia urbana (DOOH).',
-    tags: ['Engenharia de Dados', 'Python', 'SQL & Data Warehouse', 'Pipelines ETL', 'Big Data'],
+      'Criação de plataformas para ingestão, tratamento e análise de dados, integrando fontes e transformando informações em recursos confiáveis para inteligência analítica e mídia urbana (DOOH).',
+    descriptionEn:
+      'Building platforms for data ingestion, processing, and analytics, integrating sources and turning information into reliable resources for business intelligence and digital out-of-home media.',
+    tags: ['Plataformas de Dados', 'Python', 'SQL & Data Warehouse', 'Pipelines ETL', 'Big Data'],
+    tagsEn: ['Data Platforms', 'Python', 'SQL & Data Warehouse', 'ETL Pipelines', 'Big Data'],
   },
   {
     type: 'Experiência Profissional',
-    role: 'Estagiário de Férias de Engenharia de Software (Backend)',
+    typeEn: 'Professional Experience',
+    role: 'Estagiário de Férias de Engenharia de Software',
+    roleEn: 'Software Engineering Vacation Intern',
     org: 'BTG Pactual',
     period: 'Jan 2026',
+    periodEn: 'Jan 2026',
     highlight: true,
     description:
       'Atuei na área de Funds participando do desenvolvimento backend de sistemas internos. Fui responsável pela implementação de um sistema de logs para rastreamento de alterações de dados em telas utilizadas internamente pela empresa, garantindo maior auditabilidade e controle sobre modificações realizadas pelos usuários.',
+    descriptionEn:
+      'In the Funds team, I contributed to internal backend systems and implemented logging to track data changes, improving auditability and control over user actions.',
     tags: ['Backend', 'Engenharia de Software', 'Auditabilidade & Logs', 'Fintech'],
+    tagsEn: ['Backend', 'Software Engineering', 'Auditability & Logging', 'Fintech'],
   },
   {
     type: 'Formação Acadêmica',
+    typeEn: 'Education',
     role: 'Bacharelado em Engenharia da Computação',
+    roleEn: 'BSc in Computer Engineering',
     org: 'Inteli — Instituto de Tecnologia e Liderança',
     period: '2024 – 2027',
+    periodEn: '2024 – 2027',
     highlight: true,
     description:
-      'Graduação orientada pela metodologia PBL (Project-Based Learning), resolvendo desafios reais a cada módulo em parceria com empresas e instituições como Dell Technologies, HC da Unicamp, IPT, Itubombas (Atlas Copco), Eletromidia, Prefeitura de Guarujá e Footstats.',
+      'Graduação orientada pela metodologia PBL (Project-Based Learning), resolvendo desafios reais a cada módulo em parceria com empresas e instituições como Dell Technologies, HC da Unicamp, IPT, Itubombas, Eletromidia, Prefeitura de Guarujá e Footstats.',
+    descriptionEn:
+      'A project-based learning program built around real-world challenges in partnership with organizations including Dell Technologies, Unicamp Hospital, IPT, Eletromidia, Guarujá City Hall, and Footstats.',
     tags: ['PBL', 'Engenharia de Computação', 'Projetos Reais', 'Liderança'],
+    tagsEn: ['PBL', 'Computer Engineering', 'Industry Projects', 'Leadership'],
   },
   {
-    type: 'Robótica Competitiva & Extensão',
-    role: 'Competidor de Competições de Robótica de Alto Nível',
-    org: 'Robótica Universitária de Alto Desempenho',
+    type: 'Robótica Competitiva',
+    typeEn: 'Competitive Robotics',
+    role: 'Competidor de Robótica',
+    roleEn: 'Robotics Competitor',
+    org: 'Thunderatz',
     period: '2024 – Atualmente',
+    periodEn: '2024 – Present',
     highlight: false,
     description:
-      'Atuação no desenvolvimento de software para robôs de combate e sumô autônomos de alto desempenho, com foco em sistemas embarcados em tempo real, estratégias de competição e integração com mecânica e eletrônica.',
+      'Participo de competições de robótica de alto nível pela Thunderatz, contribuindo com software e sistemas embarcados para robôs de competição.',
+    descriptionEn:
+      'I compete in high-level robotics events with Thunderatz, contributing software and embedded systems for competition robots.',
     tags: ['C/C++', 'STM32', 'Sistemas Embarcados', 'Robótica Autônoma'],
+    tagsEn: ['C/C++', 'STM32', 'Embedded Systems', 'Autonomous Robotics'],
   },
   {
     type: 'Robótica Competitiva Internacional',
+    typeEn: 'International Robotics Competition',
     role: 'Programador Principal',
+    roleEn: 'Lead Programmer',
     org: 'FRC Sesi Senai Megazord (FIRST Robotics Competition)',
     period: '2020 – 2022',
+    periodEn: '2020 – 2022',
     highlight: false,
     description:
       'Responsável pela arquitetura e programação de robôs de grande porte para competições de alta complexidade. Participei da etapa internacional em São Francisco (Califórnia, EUA), competindo e colaborando em um ambiente global.',
+    descriptionEn:
+      'Designed and programmed large-scale competition robots and competed internationally in San Francisco, California.',
     tags: ['FIRST Robotics', 'Controle & Automação', 'Etapa Internacional (EUA)'],
+    tagsEn: ['FIRST Robotics', 'Control & Automation', 'International Competition (USA)'],
   },
   {
     type: 'Base em Robótica & Engenharia',
+    typeEn: 'Robotics & Engineering Foundations',
     role: 'Programador Principal',
+    roleEn: 'Lead Programmer',
     org: 'FLL Sesi Heroes (FIRST LEGO League)',
     period: '2017 – 2020',
+    periodEn: '2017 – 2020',
     highlight: false,
     description:
       'Desenvolvi a base do meu conhecimento em lógica de programação para sistemas embarcados, design de sistemas mecânicos e resolução de problemas em equipe em ambiente competitivo.',
+    descriptionEn:
+      'Built a foundation in embedded programming, mechanical systems design, and collaborative problem-solving in a competitive environment.',
     tags: ['Robótica Autônoma', 'Sistemas Mecânicos', 'Trabalho em Equipe'],
+    tagsEn: ['Autonomous Robotics', 'Mechanical Systems', 'Teamwork'],
   },
 ];
 
 function About() {
+  const { language } = useLanguage();
+  const isEnglish = language === 'en';
   return (
     <section id="sobre" className="About section-wrapper">
       <div className="section-inner">
         <div className="section-header">
           <div className="section-eyebrow">
             <img src={user_icon} className="eyebrow-icon" alt="" />
-            <span>TRAJETÓRIA & PERFIL</span>
+            <span>{isEnglish ? 'BACKGROUND & PROFILE' : 'TRAJETÓRIA & PERFIL'}</span>
           </div>
-          <h2 className="section-title">Sobre Mim & Experiência</h2>
+          <h2 className="section-title">
+            {isEnglish ? 'Experience & Education' : 'Experiência & Formação'}
+          </h2>
           <p className="section-subtitle">
-            Engenharia de Computação conectando hardware, software distribuído e
-            inteligência artificial com foco em impacto real.
+            {isEnglish
+              ? 'A path through software, data platforms, and competitive robotics.'
+              : 'Uma trajetória entre software, plataformas de dados e robótica competitiva.'}
           </p>
           <div className="section-underline"></div>
         </div>
@@ -117,39 +175,62 @@ function About() {
         <div className="About-hero-card">
           <div className="About-text">
             <h3>
-              De microcontroladores em tempo real a arquiteturas de software em
-              grande escala
+              {isEnglish
+                ? 'Practical experience across engineering teams'
+                : 'Experiência prática em equipes de engenharia'}
             </h3>
-            <p>
-              Sou estudante de <strong>Engenharia da Computação no Inteli</strong> e
-              atuo como <strong>Engenheiro de Dados na Eletromidia</strong>, além de
-              ter passado pelo <strong>BTG Pactual</strong> como Estagiário de
-              Engenharia de Software (Backend) na área de Funds, desenvolvendo
-              pipelines de dados escaláveis e soluções de rastreabilidade para
-              sistemas críticos.
-            </p>
-            <p>
-              Além da experiência corporativa e acadêmica, sou{' '}
-              <strong>competidor de competições de robótica de alto nível</strong>,
-              atuando no desenvolvimento de software embarcado, controle e
-              inteligência para robôs autônomos e de combate — dando continuidade a
-              uma jornada de mais de <strong>7 anos</strong> em torneios nacionais e
-              internacionais de robótica (FIRST).
-            </p>
-            <p>
-              Gosto de transitar entre o <strong>baixo nível</strong> (firmware em
-              C/C++, STM32, ROS, FreeRTOS) e o <strong>alto nível</strong>{' '}
-              (engenharia de dados, aplicações Web em React/TypeScript, APIs em
-              Python/FastAPI e modelos de Visão Computacional / IA).
-            </p>
-
-            <div className="About-quick-badges">
-              <span className="quick-badge">📍 São Paulo, SP</span>
-              <span className="quick-badge">💼 Eletromidia (Eng. de Dados)</span>
-              <span className="quick-badge">🏦 Ex-BTG Pactual (Backend)</span>
-              <span className="quick-badge">🎓 Inteli (2024 – 2027)</span>
-              <span className="quick-badge">🌎 Inglês Avançado</span>
-            </div>
+            {isEnglish ? (
+              <>
+                <p>
+                  I study <strong>Computer Engineering at Inteli</strong> and work as a{' '}
+                  <strong>Data Engineer at Eletromidia</strong>. My focus is building
+                  platforms that connect data sources, process information, and make it
+                  easier to analyze and use in decision-making.
+                </p>
+                <p>
+                  I also interned with the Funds team at <strong>BTG Pactual</strong>,
+                  contributing to internal backend systems. That experience showed me
+                  how important traceability and reliability are in financial software.
+                </p>
+                <p>
+                  Outside work and university, I compete in high-level robotics with{' '}
+                  <strong>Thunderatz</strong>. I enjoy developing software that
+                  interacts directly with hardware and turning ideas into systems that
+                  work in the real world.
+                </p>
+                <p>
+                  Moving between data platforms, software, and embedded systems is what
+                  keeps engineering interesting to me: each project brings a different
+                  problem to understand and solve.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Estudo <strong>Engenharia da Computação no Inteli</strong> e atuo como{' '}
+                  <strong>Engenheiro de Dados na Eletromidia</strong>. Meu foco é criar
+                  plataformas que conectam fontes de dados, tratam informações e
+                  facilitam seu uso em análises e tomadas de decisão.
+                </p>
+                <p>
+                  Também estagiei na área de Funds do <strong>BTG Pactual</strong>,
+                  contribuindo com sistemas backend internos. Essa experiência me
+                  mostrou a importância da rastreabilidade e da confiabilidade em
+                  sistemas financeiros.
+                </p>
+                <p>
+                  Fora do trabalho e da universidade, participo de competições de
+                  robótica de alto nível pela <strong>Thunderatz</strong>. Gosto de
+                  desenvolver software que interage diretamente com o hardware e de
+                  transformar ideias em sistemas que funcionam no mundo real.
+                </p>
+                <p>
+                  Transitar entre plataformas de dados, software e sistemas embarcados
+                  é o que me motiva na engenharia: cada projeto traz um problema novo
+                  para entender e resolver.
+                </p>
+              </>
+            )}
           </div>
 
           <div className="About-photo-wrapper">
@@ -159,10 +240,6 @@ function About() {
                 className="Profile-img"
                 alt="Danilo Martins Merlo"
               />
-              <div className="Photo-caption">
-                <span className="caption-dot"></span>
-                <span>Danilo Martins Merlo • Eng. Computação</span>
-              </div>
             </div>
           </div>
         </div>
@@ -173,10 +250,12 @@ function About() {
             <div key={idx} className="Pillar-card">
               <div className="Pillar-top">
                 <span className="Pillar-icon">{pillar.icon}</span>
-                <span className="Pillar-badge">{pillar.badge}</span>
+                <span className="Pillar-badge">
+                  {isEnglish ? pillar.badgeEn : pillar.badge}
+                </span>
               </div>
-              <h4>{pillar.title}</h4>
-              <p>{pillar.description}</p>
+              <h4>{isEnglish ? pillar.titleEn : pillar.title}</h4>
+              <p>{isEnglish ? pillar.descriptionEn : pillar.description}</p>
             </div>
           ))}
         </div>
@@ -184,7 +263,7 @@ function About() {
         {/* Linha do Tempo: Experiência, Formação e Extracurriculares */}
         <div className="Timeline-section">
           <h3 className="Timeline-heading">
-            Experiência Profissional, Formação & Liderança
+            {isEnglish ? 'Experience, Education & Activities' : 'Experiência, Formação & Atividades'}
           </h3>
           <div className="Timeline-list">
             {TIMELINE.map((item, idx) => (
@@ -195,14 +274,22 @@ function About() {
                 <div className="Timeline-marker"></div>
                 <div className="Timeline-content">
                   <div className="Timeline-meta">
-                    <span className="Timeline-type">{item.type}</span>
-                    <span className="Timeline-period">{item.period}</span>
+                    <span className="Timeline-type">
+                      {isEnglish ? item.typeEn : item.type}
+                    </span>
+                    <span className="Timeline-period">
+                      {isEnglish ? item.periodEn : item.period}
+                    </span>
                   </div>
-                  <h4 className="Timeline-role">{item.role}</h4>
+                  <h4 className="Timeline-role">
+                    {isEnglish ? item.roleEn : item.role}
+                  </h4>
                   <div className="Timeline-org">{item.org}</div>
-                  <p className="Timeline-desc">{item.description}</p>
+                  <p className="Timeline-desc">
+                    {isEnglish ? item.descriptionEn : item.description}
+                  </p>
                   <div className="Timeline-tags">
-                    {item.tags.map((t, i) => (
+                    {(isEnglish ? item.tagsEn : item.tags).map((t, i) => (
                       <span key={i} className="Timeline-tag">
                         {t}
                       </span>

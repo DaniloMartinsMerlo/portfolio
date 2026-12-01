@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './style/index.css';
 import reportWebVitals from './reportWebVitals';
+import { LanguageProvider } from './LanguageContext';
 
 import Header from './Header';
 import Intro from './Intro';
@@ -13,14 +14,16 @@ import Contact from './Contact';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <Header />
-    <main>
-      <Intro />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-    </main>
+    <LanguageProvider>
+      <Header />
+      <main>
+        <Intro />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
+    </LanguageProvider>
   </React.StrictMode>
 );
 

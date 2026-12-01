@@ -160,6 +160,36 @@
   box-shadow: 0 0 20px rgba(0, 245, 212, 0.45);
 }
 
+.Language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 72px;
+  height: 38px;
+  padding: 0 0.65rem;
+  border: 1px solid rgba(157, 78, 221, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.Language-toggle:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 245, 212, 0.08);
+  transform: translateY(-1px);
+}
+
+.Language-toggle span:first-child {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
 .Hamburger {
   display: flex;
   flex-direction: column;

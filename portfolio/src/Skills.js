@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLanguage } from './LanguageContext';
 import './style/Skills.css';
 
 const SKILLS_DATA = [
@@ -12,13 +13,13 @@ const SKILLS_DATA = [
   {
     name: 'C',
     category: 'Embarcados & Robótica',
-    detail: 'Programação de baixo nível, registradores e drivers',
+    detail: 'Programação de baixo nível',
     accent: 'purple',
   },
   {
     name: 'STM32',
     category: 'Embarcados & Robótica',
-    detail: 'Microcontroladores ARM Cortex-M e sistemas de tempo real',
+    detail: 'Microcontroladores ARM e sistemas de tempo real',
     accent: 'purple',
   },
   {
@@ -56,19 +57,19 @@ const SKILLS_DATA = [
   {
     name: 'TypeScript',
     category: 'Web, Backend & Dados',
-    detail: 'Aplicações web escaláveis e tipagem segura',
+    detail: 'Aplicações web escaláveis',
     accent: 'cyan',
   },
   {
     name: 'JavaScript',
     category: 'Web, Backend & Dados',
-    detail: 'Desenvolvimento full stack moderno (ES6+)',
+    detail: 'Desenvolvimento full stack moderno',
     accent: 'cyan',
   },
   {
     name: 'React',
     category: 'Web, Backend & Dados',
-    detail: 'Dashboards analíticos, SPAs e interfaces ricas',
+    detail: 'Dashboards analíticos e interfaces',
     accent: 'cyan',
   },
   {
@@ -86,7 +87,7 @@ const SKILLS_DATA = [
   {
     name: 'Flask',
     category: 'Web, Backend & Dados',
-    detail: 'Serviços backend e integração com robótica',
+    detail: 'Serviços backend',
     accent: 'cyan',
   },
   {
@@ -136,7 +137,7 @@ const SKILLS_DATA = [
   {
     name: 'YOLO & Edge AI',
     category: 'IA, Visão & DevOps',
-    detail: 'Rastreamento ByteTrack e quantização INT8 em Jetson',
+    detail: 'Rastreamento ByteTrack e quantização INT8',
     accent: 'violet',
   },
   {
@@ -152,7 +153,7 @@ const SKILLS_DATA = [
     accent: 'violet',
   },
   {
-    name: 'Linux (Ubuntu)',
+    name: 'Linux',
     category: 'IA, Visão & DevOps',
     detail: 'Desenvolvimento nativo, shell script e embarcados',
     accent: 'violet',
@@ -178,7 +179,46 @@ const CATEGORIES = [
   'IA, Visão & DevOps',
 ];
 
+const CATEGORY_LABELS_EN = {
+  Todas: 'All',
+  'Embarcados & Robótica': 'Embedded & Robotics',
+  'Web, Backend & Dados': 'Web, Backend & Data',
+  'IA, Visão & DevOps': 'AI, Vision & DevOps',
+};
+
+const SKILL_DETAILS_EN = {
+  'C++': 'Real-time firmware, autonomous robots, and control',
+  C: 'Low-level programming',
+  STM32: 'ARM microcontrollers and real-time systems',
+  ESP32: 'IoT systems, wireless telemetry, and sensors',
+  ROS: 'Robot Operating System, navigation, and simulation',
+  FreeRTOS: 'Real-time operating systems and multitasking',
+  Arduino: 'Rapid hardware and actuator prototyping',
+  Python: 'APIs, automation, data processing, and AI',
+  TypeScript: 'Scalable web applications',
+  JavaScript: 'Modern full-stack development',
+  React: 'Analytics dashboards and interfaces',
+  'Node.js': 'Event-driven backends and REST APIs',
+  FastAPI: 'High-performance asynchronous Python microservices',
+  Flask: 'Backend services',
+  PostgreSQL: 'Relational modeling, migrations, and data warehouses',
+  Flutter: 'Cross-platform mobile apps (Android/iOS)',
+  'Kafka & RabbitMQ': 'Asynchronous messaging, queues, workers, and ETL pipelines',
+  'HTML5 & CSS3': 'Responsive interfaces, animations, and accessibility',
+  PyTorch: 'Neural network training, computer vision, and inference',
+  TensorFlow: 'Predictive models, RNNs, and time series',
+  OpenCV: 'Computer vision, homography, and real-time video',
+  'YOLO & Edge AI': 'ByteTrack tracking and INT8 quantization',
+  'Pandas & NumPy': 'Exploratory analysis, data cleaning, and feature engineering',
+  Docker: 'Containerization and orchestration with Docker Compose',
+  Linux: 'Native development, shell scripting, and embedded systems',
+  'Git & CI/CD': 'GitHub Actions, GitLab CI, and agile team workflows',
+  'Figma & Scrum': 'Interface design, prototyping, and agile methodologies',
+};
+
 function Skills() {
+  const { language } = useLanguage();
+  const isEnglish = language === 'en';
   const [activeCategory, setActiveCategory] = useState('Todas');
 
   const filteredSkills =
@@ -191,18 +231,25 @@ function Skills() {
       <div className="section-inner">
         <div className="section-header">
           <div className="section-eyebrow">
-            <span>🛠️ TECH STACK & FERRAMENTAS</span>
+            <span>🛠️ {isEnglish ? 'TECH STACK & TOOLS' : 'TECH STACK & FERRAMENTAS'}</span>
           </div>
-          <h2 className="section-title">Habilidades Técnicas</h2>
+          <h2 className="section-title">
+            {isEnglish ? 'Technical Skills' : 'Habilidades Técnicas'}
+          </h2>
           <p className="section-subtitle">
-            Ecossistema completo de tecnologias que utilizo no mercado, na
-            graduação e em projetos de engenharia de software, dados, robótica e IA.
+            {isEnglish
+              ? 'Tools and technologies I use across software, data, robotics, and AI projects.'
+              : 'Tecnologias que utilizo em projetos de software, dados, robótica e IA.'}
           </p>
           <div className="section-underline"></div>
         </div>
 
         {/* Filtros por Categoria */}
-        <div className="Skills-filters" role="tablist" aria-label="Filtrar habilidades">
+        <div
+          className="Skills-filters"
+          role="tablist"
+          aria-label={isEnglish ? 'Filter skills' : 'Filtrar habilidades'}
+        >
           {CATEGORIES.map((category) => (
             <button
               key={category}
@@ -213,7 +260,7 @@ function Skills() {
               }`}
               onClick={() => setActiveCategory(category)}
             >
-              {category}
+              {isEnglish ? CATEGORY_LABELS_EN[category] : category}
               <span className="Filter-count">
                 {category === 'Todas'
                   ? SKILLS_DATA.length
@@ -232,9 +279,15 @@ function Skills() {
             >
               <div className="Skill-card-glow"></div>
               <div className="Skill-card-content">
-                <div className="Skill-category">{skill.category}</div>
+                <div className="Skill-category">
+                  {isEnglish
+                    ? CATEGORY_LABELS_EN[skill.category]
+                    : skill.category}
+                </div>
                 <div className="Skill-name">{skill.name}</div>
-                <p className="Skill-detail">{skill.detail}</p>
+                <p className="Skill-detail">
+                  {isEnglish ? SKILL_DETAILS_EN[skill.name] : skill.detail}
+                </p>
               </div>
               <div className="Skill-corner"></div>
             </div>

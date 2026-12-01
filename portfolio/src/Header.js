@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import logo from './assets/logo.svg';
+import { useLanguage } from './LanguageContext';
 import './style/Header.css';
 
 function Header() {
+  const { language, toggleLanguage } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('inicio');
@@ -43,11 +45,14 @@ function Header() {
   };
 
   const navItems = [
-    { id: 'inicio', label: 'Início' },
-    { id: 'sobre', label: 'Sobre & Carreira' },
-    { id: 'habilidades', label: 'Habilidades' },
-    { id: 'projetos', label: 'Projetos' },
-    { id: 'contato', label: 'Contato' },
+    { id: 'inicio', label: language === 'pt' ? 'Início' : 'Home' },
+    {
+      id: 'sobre',
+      label: language === 'pt' ? 'Sobre & Carreira' : 'About & Career',
+    },
+    { id: 'habilidades', label: language === 'pt' ? 'Habilidades' : 'Skills' },
+    { id: 'projetos', label: language === 'pt' ? 'Projetos' : 'Projects' },
+    { id: 'contato', label: language === 'pt' ? 'Contato' : 'Contact' },
   ];
 
   return (
@@ -63,12 +68,17 @@ function Header() {
           <img src={logo} className="Logo" alt="Logo Danilo Martins Merlo" />
           <div className="Brand-text">
             <span className="Brand-name">Danilo Merlo</span>
-            <span className="Brand-tag">{'// eng. computação'}</span>
+            <span className="Brand-tag">
+              {language === 'pt' ? '// eng. computação' : '// computer eng.'}
+            </span>
           </div>
         </div>
 
         {/* Menu Desktop */}
-        <nav className="Button-container" aria-label="Navegação principal">
+        <nav
+          className="Button-container"
+          aria-label={language === 'pt' ? 'Navegação principal' : 'Main navigation'}
+        >
           {navItems.map((item) => (
             <button
               key={item.id}
@@ -93,9 +103,23 @@ function Header() {
             className="Header-cta-btn"
             onClick={() => scrollToSection('contato')}
           >
-            Fale Comigo
+            {language === 'pt' ? 'Fale Comigo' : 'Contact Me'}
           </button>
         </div>
+
+        <button
+          type="button"
+          className="Language-toggle"
+          onClick={toggleLanguage}
+          aria-label={
+            language === 'pt' ? 'Switch language to English' : 'Mudar idioma para português'
+          }
+          aria-pressed={language === 'en'}
+          title={language === 'pt' ? 'Switch to English' : 'Mudar para português'}
+        >
+          <span aria-hidden="true">{language === 'pt' ? '🇧🇷' : '🇺🇸'}</span>
+          <span>{language === 'pt' ? 'PT' : 'EN'}</span>
+        </button>
 
         {/* Botão Hamburguer (Mobile) */}
         <button
@@ -128,7 +152,7 @@ function Header() {
             className="Mobile-external-btn"
             onClick={closeMenu}
           >
-            Acessar GitHub ↗
+            {language === 'pt' ? 'Acessar GitHub ↗' : 'Visit GitHub ↗'}
           </a>
           <img src={logo} className="Mobile-logo" alt="logo" />
         </div>

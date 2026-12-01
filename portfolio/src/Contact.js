@@ -1,68 +1,64 @@
 import { useState } from 'react';
 import logo from './assets/logo.svg';
+import { useLanguage } from './LanguageContext';
 import './style/Contact.css';
 
 const CONTACT_CHANNELS = [
   {
     id: 'linkedin',
-    title: 'LinkedIn',
+    title: { pt: 'LinkedIn', en: 'LinkedIn' },
     handle: 'in/danilo-martins-merlo-381b76228',
-    description: 'Conecte-se comigo para oportunidades, projetos e networking profissional.',
     url: 'https://www.linkedin.com/in/danilo-martins-merlo-381b76228/',
-    actionLabel: 'Acessar Perfil ↗',
-    badge: 'Profissional',
+    actionLabel: { pt: 'Acessar Perfil ↗', en: 'View Profile ↗' },
+    badge: { pt: 'Profissional', en: 'Professional' },
   },
   {
     id: 'github',
-    title: 'GitHub',
+    title: { pt: 'GitHub', en: 'GitHub' },
     handle: 'github.com/DaniloMartinsMerlo',
-    description: 'Explore meus repositórios de sistemas embarcados, full stack, robótica e IA.',
     url: 'https://github.com/DaniloMartinsMerlo',
-    actionLabel: 'Ver Repositórios ↗',
-    badge: 'Código & Open Source',
+    actionLabel: { pt: 'Ver Repositórios ↗', en: 'View Repositories ↗' },
+    badge: { pt: 'Código & Open Source', en: 'Code & Open Source' },
   },
   {
     id: 'email-inteli',
-    title: 'E-mail Acadêmico / Profissional',
+    title: { pt: 'E-mail Acadêmico / Profissional', en: 'Academic / Professional Email' },
     handle: 'danilo.merlo@sou.inteli.edu.br',
-    description: 'Canal direto do meu README do GitHub para contato rápido.',
     url: 'mailto:danilo.merlo@sou.inteli.edu.br',
     copyValue: 'danilo.merlo@sou.inteli.edu.br',
-    actionLabel: 'Enviar E-mail ✉',
-    badge: 'Inteli',
+    actionLabel: { pt: 'Enviar E-mail ✉', en: 'Send Email ✉' },
+    badge: { pt: 'Inteli', en: 'Inteli' },
   },
   {
     id: 'email-personal',
-    title: 'E-mail Pessoal',
+    title: { pt: 'E-mail Pessoal', en: 'Personal Email' },
     handle: 'danilommerlo@gmail.com',
-    description: 'E-mail principal listado no meu currículo para recrutadores e parcerias.',
     url: 'mailto:danilommerlo@gmail.com',
     copyValue: 'danilommerlo@gmail.com',
-    actionLabel: 'Enviar E-mail ✉',
-    badge: 'Gmail',
+    actionLabel: { pt: 'Enviar E-mail ✉', en: 'Send Email ✉' },
+    badge: { pt: 'Gmail', en: 'Gmail' },
   },
   {
     id: 'instagram',
-    title: 'Instagram',
+    title: { pt: 'Instagram', en: 'Instagram' },
     handle: '@danilomm__',
-    description: 'Acompanhe o dia a dia, competições de robótica e bastidores dos projetos.',
     url: 'https://www.instagram.com/danilomm__/',
-    actionLabel: 'Seguir no Instagram ↗',
-    badge: 'Social',
+    actionLabel: { pt: 'Seguir no Instagram ↗', en: 'Follow on Instagram ↗' },
+    badge: { pt: 'Social', en: 'Social' },
   },
   {
     id: 'phone',
-    title: 'Telefone / WhatsApp',
+    title: { pt: 'Telefone / WhatsApp', en: 'Phone / WhatsApp' },
     handle: '(11) 95605-7899',
-    description: 'Contato direto para conversas rápidas, recrutamento e oportunidades.',
     url: 'https://wa.me/5511956057899',
     copyValue: '(11) 95605-7899',
-    actionLabel: 'Chamar no WhatsApp ↗',
-    badge: 'Direto',
+    actionLabel: { pt: 'Chamar no WhatsApp ↗', en: 'Message on WhatsApp ↗' },
+    badge: { pt: 'Direto', en: 'Direct' },
   },
 ];
 
 function Contact() {
+  const { language } = useLanguage();
   const [copiedId, setCopiedId] = useState(null);
 
   const handleCopy = (id, text) => {
@@ -82,12 +78,15 @@ function Contact() {
       <div className="section-inner">
         <div className="section-header">
           <div className="section-eyebrow">
-            <span>📬 VAMOS CONVERSAR?</span>
+            <span>{language === 'pt' ? '📬 VAMOS CONVERSAR?' : '📬 LET’S TALK'}</span>
           </div>
-          <h2 className="section-title">Contato & Redes</h2>
+          <h2 className="section-title">
+            {language === 'pt' ? 'Contato & Redes' : 'Contact & Socials'}
+          </h2>
           <p className="section-subtitle">
-            Estou aberto a oportunidades de estágio em Engenharia de Software,
-            Sistemas Embarcados e IA, além de parcerias e projetos de tecnologia.
+            {language === 'pt'
+              ? 'Entre em contato para conversar sobre tecnologia, projetos e oportunidades.'
+              : 'Get in touch to discuss technology, projects, and opportunities.'}
           </p>
           <div className="section-underline"></div>
         </div>
@@ -97,22 +96,26 @@ function Contact() {
           {CONTACT_CHANNELS.map((item) => (
             <div key={item.id} className="Contact-card">
               <div className="Contact-card-top">
-                <span className="Contact-badge">{item.badge}</span>
+                <span className="Contact-badge">{item.badge[language]}</span>
                 {item.copyValue && (
                   <button
                     type="button"
                     className="Copy-btn"
                     onClick={() => handleCopy(item.id, item.copyValue)}
                   >
-                    {copiedId === item.id ? '✓ Copiado!' : 'Copiar'}
+                    {copiedId === item.id
+                      ? language === 'pt'
+                        ? '✓ Copiado!'
+                        : '✓ Copied!'
+                      : language === 'pt'
+                        ? 'Copiar'
+                        : 'Copy'}
                   </button>
                 )}
               </div>
 
-              <h3 className="Contact-card-title">{item.title}</h3>
+              <h3 className="Contact-card-title">{item.title[language]}</h3>
               <div className="Contact-handle">{item.handle}</div>
-              <p className="Contact-desc">{item.description}</p>
-
               <a
                 href={item.url}
                 target={item.url.startsWith('http') ? '_blank' : undefined}
@@ -123,7 +126,7 @@ function Contact() {
                 }
                 className="Contact-action-link"
               >
-                {item.actionLabel}
+                {item.actionLabel[language]}
               </a>
             </div>
           ))}
@@ -136,18 +139,20 @@ function Contact() {
             <div>
               <strong>Danilo Martins Merlo</strong>
               <span>
-                Engenharia da Computação @ Inteli • Engenharia de Dados @ Eletromidia
+                {language === 'pt'
+                  ? 'Engenharia da Computação @ Inteli • Engenharia de Dados @ Eletromidia'
+                  : 'Computer Engineering @ Inteli • Data Engineering @ Eletromidia'}
               </span>
             </div>
           </div>
 
           <div className="Footer-right">
             <button className="Back-to-top" onClick={scrollToTop}>
-              ↑ Voltar ao topo
+              {language === 'pt' ? '↑ Voltar ao topo' : '↑ Back to top'}
             </button>
             <span className="Footer-copy">
-              © {new Date().getFullYear()} Danilo Martins Merlo. Todos os
-              direitos reservados.
+              © {new Date().getFullYear()} Danilo Martins Merlo.{' '}
+              {language === 'pt' ? 'Todos os direitos reservados.' : 'All rights reserved.'}
             </span>
           </div>
         </footer>

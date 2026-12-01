@@ -95,14 +95,6 @@
   word-break: break-all;
 }
 
-.Contact-desc {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  margin: 0 0 1.25rem 0;
-  flex: 1;
-}
-
 .Contact-action-link {
   text-decoration: none;
   font-family: var(--font-sans);
@@ -115,6 +107,7 @@
   border-radius: 10px;
   text-align: center;
   transition: all 0.22s ease;
+  margin-top: auto;
 }
 
 .Contact-action-link:hover {
